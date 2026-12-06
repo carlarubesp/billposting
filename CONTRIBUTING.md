@@ -78,24 +78,22 @@ Every release updates [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Development setup
 
-Today (v0.1.0) the project needs Java 8 and Maven 3.8 or later, plus the three
-course services running locally:
+The project needs Java 8, Maven 3.8 or later and Docker Compose. Start the
+mocks of the three external services, then the application:
 
 ```bash
+docker compose up -d --wait
 mvn clean install
 mvn spring-boot:run
 ```
 
-The course services (`user-service.jar`, `zones-service.jar`,
-`posting-service.jar`) are course material and are not part of this
-repository. See the [README](README.md).
+The mocks replace the course services; see [`mocks/README.md`](mocks/README.md)
+for what they answer and how they differ from the originals.
 
 Coming in phase 0:
 
 - **(coming soon)** Maven Wrapper (`./mvnw`), so the build does not depend on
   a locally installed Maven.
-- **(coming soon)** Mock services for users, zones and the SOAP posting
-  service, started with `docker compose up`, replacing the course jars.
 - **(coming soon)** Formatting and lint checks, the same locally and in CI.
 
 ## Continuous integration

@@ -10,31 +10,26 @@ multiple cities.
 |      Tool       | Version |            Purpose             |
 |:---------------:|:-------:|:------------------------------:|
 |      Java       |    8    |      Run this application      |
-|      Java       |    8    | Run the external mock services |
 |      Maven      |  3.8+   |           Build tool           |
+| Docker Compose  |   v2    | Run the external mock services |
 | Camunda Modeler | Latest  |   View/edit the BPMN diagram   |
 |      Bruno      | Latest  |   Test the application APIs    |
 
-The external mock services (`user-service.jar`, `zones-service.jar`,
-`posting-service.jar`) are provided as course material and are **not**
-included in this repository.
+The three external services (user-service, zones-service and the SOAP
+posting-service) run as [WireMock](https://wiremock.org/) mocks defined in
+[`mocks/`](mocks/README.md). They replace the course jars, which are course
+material and are not part of this repository.
 
 ---
 
 ## How to run
 ### 1. Start the external services
-Open three separate terminals and run:
-
 ```bash
-java -jar user-service.jar      # starts on port 9080
-java -jar zones-service.jar     # starts on port 9090
-java -jar posting-service.jar   # starts on port 8888
+docker compose up -d --wait     # user-service on 9080, zones-service on 9090, posting-service on 8888
 ```
 
-Or put every .jar inside a folder and run the script:
-```bash
-start.bat
-```
+Stop them with `docker compose down`. See [`mocks/README.md`](mocks/README.md)
+for what each mock answers and how it differs from the course services.
 
 ### 2. Build and run the application
 ```bash
@@ -55,7 +50,11 @@ Running the already prepared Bruno requests.
 ## Project Structure
 ```
 ├── docs/
-│   └── billposting assignment.pdf
+│   └── adr/
+├── mocks/
+│   ├── posting-service/
+│   ├── user-service/
+│   └── zones-service/
 ├── postman/
 │   └── billposting-collection.json
 ├── src/
@@ -77,6 +76,9 @@ Running the already prepared Bruno requests.
 │   │       ├── wsdl/
 │   │       └── application.yml
 ├── .gitignore
+├── CHANGELOG.md
+├── compose.yaml
+├── CONTRIBUTING.md
 ├── pom.xml
 └── README.md
 ```
