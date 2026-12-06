@@ -1,0 +1,1451 @@
+{
+  "info": {
+    "name": "billposting",
+    "description": null,
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "mariorossi",
+      "item": [
+        {
+          "name": "mariorossi expensive",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/request",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "request"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mariorossi\",\n  \"cities\": [\n    \"L'Aquila\"\n  ],\n  \"maxPrices\": {\n    \"L'Aquila\": 60.0\n  },\n  \"posterFormat\": \"60x80\",\n  \"strategy\": \"expensive\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/request",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "request"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mariorossi\",\n  \"cities\": [\n    \"L'Aquila\"\n  ],\n  \"maxPrices\": {\n    \"L'Aquila\": 60.0\n  },\n  \"posterFormat\": \"60x80\",\n  \"strategy\": \"expensive\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 02 Jun 2026 11:52:49 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"requestId\": \"J2zXdgzv3q\",\n  \"selectedZones\": {\n    \"L'Aquila\": [\n      {\n        \"id\": 6,\n        \"name\": \"Flaminio\",\n        \"city\": \"L'Aquila\",\n        \"price\": 19.9\n      },\n      {\n        \"id\": 1,\n        \"name\": \"Center\",\n        \"city\": \"L'Aquila\",\n        \"price\": 12.0\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Coppito\",\n        \"city\": \"L'Aquila\",\n        \"price\": 10.4\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Pettino\",\n        \"city\": \"L'Aquila\",\n        \"price\": 9.9\n      }\n    ]\n  },\n  \"totalPrice\": 52.2\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "mariorossi cheap",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/request",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "request"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mariorossi\",\n  \"posterFormat\": \"60x80\",\n  \"cities\": [\n    \"L'Aquila\"\n  ],\n  \"maxPrices\": {\n    \"L'Aquila\": 60.0\n  },\n  \"strategy\": \"cheap\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/request",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "request"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mariorossi\",\n  \"posterFormat\": \"60x80\",\n  \"cities\": [\n    \"L'Aquila\"\n  ],\n  \"maxPrices\": {\n    \"L'Aquila\": 60.0\n  },\n  \"strategy\": \"cheap\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 03 Jun 2026 07:24:38 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"requestId\": \"ae1d02lxFl\",\n  \"selectedZones\": {\n    \"L'Aquila\": [\n      {\n        \"id\": 2,\n        \"name\": \"Pile\",\n        \"city\": \"L'Aquila\",\n        \"price\": 9.2\n      },\n      {\n        \"id\": 4,\n        \"name\": \"Pettino\",\n        \"city\": \"L'Aquila\",\n        \"price\": 9.9\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Coppito\",\n        \"city\": \"L'Aquila\",\n        \"price\": 10.4\n      },\n      {\n        \"id\": 1,\n        \"name\": \"Center\",\n        \"city\": \"L'Aquila\",\n        \"price\": 12.0\n      }\n    ]\n  },\n  \"totalPrice\": 41.5\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sarabianchi",
+      "item": [
+        {
+          "name": "sarabianchi expensive",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/request",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "request"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"sarabianchi\",\n  \"cities\": [\n    \"Rome\"\n  ],\n  \"maxPrices\": {\n    \"Rome\": 50.0\n  },\n  \"posterFormat\": \"60x80\",\n  \"strategy\": \"expensive\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/request",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "request"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"sarabianchi\",\n  \"cities\": [\n    \"Rome\"\n  ],\n  \"maxPrices\": {\n    \"Rome\": 50.0\n  },\n  \"posterFormat\": \"60x80\",\n  \"strategy\": \"expensive\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 02 Jun 2026 11:48:03 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"requestId\": \"leiWB9M06h\",\n  \"selectedZones\": {\n    \"Rome\": [\n      {\n        \"id\": 7,\n        \"name\": \"EUR\",\n        \"city\": \"Rome\",\n        \"price\": 38.0\n      }\n    ]\n  },\n  \"totalPrice\": 38.0\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "sarabianchi cheap",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/request",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "request"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"sarabianchi\",\n  \"cities\": [\n    \"Rome\"\n  ],\n  \"maxPrices\": {\n    \"Rome\": 50.0\n  },\n  \"posterFormat\": \"60x80\",\n  \"strategy\": \"cheap\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/request",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "request"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"sarabianchi\",\n  \"cities\": [\n    \"Rome\"\n  ],\n  \"maxPrices\": {\n    \"Rome\": 50.0\n  },\n  \"posterFormat\": \"60x80\",\n  \"strategy\": \"cheap\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 02 Jun 2026 11:48:24 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"requestId\": \"Liz6t2AOUc\",\n  \"selectedZones\": {\n    \"Rome\": [\n      {\n        \"id\": 10,\n        \"name\": \"Testaccio\",\n        \"city\": \"Rome\",\n        \"price\": 16.0\n      },\n      {\n        \"id\": 8,\n        \"name\": \"Parioli\",\n        \"city\": \"Rome\",\n        \"price\": 18.5\n      }\n    ]\n  },\n  \"totalPrice\": 34.5\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exception handlers",
+      "item": [
+        {
+          "name": "validation error",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/request",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "request"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"\", \n  \"posterFormat\": null,\n  \"cities\": [],\n  \"maxPrices\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "validation error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/request",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "request"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"\", \n  \"posterFormat\": null,\n  \"cities\": [],\n  \"maxPrices\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 03 Jun 2026 07:25:58 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "close",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": 400,\n  \"error\": \"Validation Error\",\n  \"message\": \"maxPrices: Max prices are required, cities: At least one city is required, username: Username is required, posterFormat: Poster format is required\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "malformed JSON",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/request",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "request"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mariorossi\",\n  \"posterFormat\": \"60x80\",\n  \"cities\": [\"Roma\"]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "malformed JSON",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/request",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "request"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mariorossi\",\n  \"posterFormat\": \"60x80\",\n  \"cities\": [\"Roma\"]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 03 Jun 2026 07:26:05 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "close",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": 400,\n  \"error\": \"Malformed JSON Request\",\n  \"message\": \"The request body is missing or unreadable.\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "business error (turn off a service)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/request",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "request"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mariorossi\",\n  \"posterFormat\": \"60x80\",\n  \"cities\": [\"L'Aquila\"],\n  \"maxPrices\": {\n    \"L'Aquila\": 50.0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "internal server error?",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/request",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "request"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mariorossi\",\n  \"posterFormat\": \"60x80\",\n  \"cities\": [\"L'Aquila\"],\n  \"maxPrices\": {\n    \"L'Aquila\": 50.0\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 03 Jun 2026 07:27:58 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "close",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": 500,\n  \"error\": \"Internal Server Error\",\n  \"message\": \"An unexpected error occurred. Please try again later.\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "resource not found",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/invented-route",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "invented-route"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "resource not found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/invented-route",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "invented-route"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "vary",
+                  "value": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+                  "name": "vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 03 Jun 2026 07:26:48 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-06-03T07:26:48.253+00:00\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"path\": \"/api/invented-route\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "service testing",
+      "item": [
+        {
+          "name": "user service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:9080/user/mariorossi",
+              "protocol": "http",
+              "host": [
+                "localhost:9080"
+              ],
+              "path": [
+                "user",
+                "mariorossi"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "mariorossi",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9080/user/mariorossi",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:9080"
+                  ],
+                  "path": [
+                    "user",
+                    "mariorossi"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Sun, 31 May 2026 13:41:02 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"username\": \"mariorossi\",\n  \"name\": \"Mario\",\n  \"surname\": \"Rossi\",\n  \"taxCode\": \"RSSMRA90A01E897Z\",\n  \"address\": \"Viale Gran Sasso 1\",\n  \"city\": \"L'Aquila\",\n  \"zipCode\": 67100,\n  \"phone\": \"+39 0862 000 555\",\n  \"email\": \"mariorossi@email.it\"\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "sarabianchi",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9080/user/sarabianchi",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:9080"
+                  ],
+                  "path": [
+                    "user",
+                    "sarabianchi"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Sun, 31 May 2026 13:44:27 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"username\": \"sarabianchi\",\n  \"name\": \"Sara\",\n  \"surname\": \"Bianchi\",\n  \"taxCode\": \"BNCSRA90A41A994F\",\n  \"address\": \"Corso Francia 68\",\n  \"city\": \"Roma\",\n  \"zipCode\": 4200,\n  \"phone\": \"+39 06 000 555\",\n  \"email\": \"sarabianchi@email.it\"\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "johndoe",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9080/user/johndoe",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:9080"
+                  ],
+                  "path": [
+                    "user",
+                    "johndoe"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Sun, 31 May 2026 13:48:18 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"username\": \"johndoe\",\n  \"name\": \"John\",\n  \"surname\": \"Doe\",\n  \"taxCode\": \"JHNDOE00F12B394L\",\n  \"address\": \"Corso Francia 68\",\n  \"city\": \"NewYork\",\n  \"zipCode\": 92010,\n  \"phone\": \"+1 555 000 555\",\n  \"email\": \"johndoe@email.us\"\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Zones service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:9090/zones/200x100",
+              "protocol": "http",
+              "host": [
+                "localhost:9090"
+              ],
+              "path": [
+                "zones",
+                "200x100"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "all zones",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9090/zones/60x80",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:9090"
+                  ],
+                  "path": [
+                    "zones",
+                    "60x80"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Sun, 31 May 2026 13:41:55 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"Center\",\n    \"city\": \"L'Aquila\",\n    \"price\": 12.0\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Pile\",\n    \"city\": \"L'Aquila\",\n    \"price\": 9.2\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Coppito\",\n    \"city\": \"L'Aquila\",\n    \"price\": 10.4\n  },\n  {\n    \"id\": 4,\n    \"name\": \"Pettino\",\n    \"city\": \"L'Aquila\",\n    \"price\": 9.9\n  },\n  {\n    \"id\": 5,\n    \"name\": \"Center\",\n    \"city\": \"Rome\",\n    \"price\": 89.9\n  },\n  {\n    \"id\": 6,\n    \"name\": \"Flaminio\",\n    \"city\": \"L'Aquila\",\n    \"price\": 19.9\n  },\n  {\n    \"id\": 7,\n    \"name\": \"EUR\",\n    \"city\": \"Rome\",\n    \"price\": 38.0\n  },\n  {\n    \"id\": 8,\n    \"name\": \"Parioli\",\n    \"city\": \"Rome\",\n    \"price\": 18.5\n  },\n  {\n    \"id\": 9,\n    \"name\": \"Trastevere\",\n    \"city\": \"Rome\",\n    \"price\": 29.9\n  },\n  {\n    \"id\": 10,\n    \"name\": \"Testaccio\",\n    \"city\": \"Rome\",\n    \"price\": 16.0\n  },\n  {\n    \"id\": 11,\n    \"name\": \"Duomo\",\n    \"city\": \"Milan\",\n    \"price\": 119.9\n  },\n  {\n    \"id\": 12,\n    \"name\": \"Isola\",\n    \"city\": \"Milan\",\n    \"price\": 75.0\n  },\n  {\n    \"id\": 13,\n    \"name\": \"Navigli\",\n    \"city\": \"Milan\",\n    \"price\": 59.9\n  },\n  {\n    \"id\": 14,\n    \"name\": \"Porta Garibaldi\",\n    \"city\": \"Milan\",\n    \"price\": 30.0\n  },\n  {\n    \"id\": 15,\n    \"name\": \"City Life\",\n    \"city\": \"Milan\",\n    \"price\": 54.0\n  }\n]",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Posting service WSDL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8888/postingservice/postingservice.wsdl",
+              "protocol": "http",
+              "host": [
+                "localhost:8888"
+              ],
+              "path": [
+                "postingservice",
+                "postingservice.wsdl"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "postingservice.wsdl",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8888/postingservice/postingservice.wsdl",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8888"
+                  ],
+                  "path": [
+                    "postingservice",
+                    "postingservice.wsdl"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "text/xml",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Sun, 31 May 2026 13:42:01 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\r\n<wsdl:definitions xmlns:wsdl=\"http://schemas.xmlsoap.org/wsdl/\" xmlns:sch=\"http://disim.univaq.it/services/postingservice\" xmlns:soap=\"http://schemas.xmlsoap.org/wsdl/soap/\" xmlns:tns=\"http://disim.univaq.it/services/postingservice\" targetNamespace=\"http://disim.univaq.it/services/postingservice\">\r\n    <wsdl:types>\r\n        <xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"http://disim.univaq.it/services/postingservice\">\r\n            <xs:element name=\"availabilityRequest\">\r\n                <xs:complexType>\r\n                    <xs:sequence>\r\n                        <xs:element name=\"applicant\" type=\"tns:Applicant\"/>\r\n                        <xs:element name=\"posting\" type=\"tns:Posting\"/>\r\n                    </xs:sequence>\r\n                </xs:complexType>\r\n            </xs:element>\r\n            <xs:element name=\"availabilityResponse\">\r\n                <xs:complexType>\r\n                    <xs:sequence>\r\n                        <xs:element name=\"requestId\" type=\"xs:string\"/>\r\n                        <xs:element name=\"available\" type=\"xs:boolean\"/>\r\n                    </xs:sequence>\r\n                </xs:complexType>\r\n            </xs:element>\r\n            <xs:element name=\"confirmationRequest\">\r\n                <xs:complexType>\r\n                    <xs:sequence>\r\n                        <xs:element name=\"requestId\" type=\"xs:string\"/>\r\n                    </xs:sequence>\r\n                </xs:complexType>\r\n            </xs:element>\r\n            <xs:element name=\"confirmationResponse\">\r\n                <xs:complexType>\r\n                    <xs:sequence>\r\n                        <xs:element name=\"bill\" type=\"tns:BillData\"/>\r\n                    </xs:sequence>\r\n                </xs:complexType>\r\n            </xs:element>\r\n            <xs:element name=\"cancelRequest\">\r\n                <xs:complexType>\r\n                    <xs:sequence>\r\n                        <xs:element name=\"requestId\" type=\"xs:string\"/>\r\n                    </xs:sequence>\r\n                </xs:complexType>\r\n            </xs:element>\r\n            <xs:complexType name=\"Applicant\">\r\n                <xs:sequence>\r\n                    <xs:element name=\"name\" type=\"xs:string\"/>\r\n                    <xs:element name=\"surname\" type=\"xs:string\"/>\r\n                    <xs:element name=\"taxCode\" type=\"xs:string\"/>\r\n                    <xs:element name=\"address\" type=\"xs:string\"/>\r\n                    <xs:element name=\"city\" type=\"xs:string\"/>\r\n                    <xs:element name=\"zip\" type=\"xs:int\"/>\r\n                    <xs:element name=\"email\" type=\"xs:string\"/>\r\n                </xs:sequence>\r\n            </xs:complexType>\r\n            <xs:complexType name=\"Posting\">\r\n                <xs:sequence>\r\n                    <xs:element name=\"posterFormat\" type=\"xs:string\"/>\r\n                    <xs:element maxOccurs=\"unbounded\" name=\"zone\" type=\"tns:Zone\"/>\r\n                </xs:sequence>\r\n            </xs:complexType>\r\n            <xs:complexType name=\"Zone\">\r\n                <xs:sequence>\r\n                    <xs:element name=\"id\" type=\"xs:string\"/>\r\n                    <xs:element name=\"city\" type=\"xs:string\"/>\r\n                </xs:sequence>\r\n            </xs:complexType>\r\n            <xs:complexType name=\"BillData\">\r\n                <xs:sequence>\r\n                    <xs:element name=\"accountHolder\" type=\"xs:string\"/>\r\n                    <xs:element name=\"invoiceNumber\" type=\"xs:string\"/>\r\n                    <xs:element name=\"amountDue\" type=\"xs:float\"/>\r\n                </xs:sequence>\r\n            </xs:complexType>\r\n        </xs:schema>\r\n    </wsdl:types>\r\n    <wsdl:message name=\"availabilityRequest\">\r\n        <wsdl:part element=\"tns:availabilityRequest\" name=\"availabilityRequest\">\r\n        </wsdl:part>\r\n    </wsdl:message>\r\n    <wsdl:message name=\"availabilityResponse\">\r\n        <wsdl:part element=\"tns:availabilityResponse\" name=\"availabilityResponse\">\r\n        </wsdl:part>\r\n    </wsdl:message>\r\n    <wsdl:message name=\"confirmationRequest\">\r\n        <wsdl:part element=\"tns:confirmationRequest\" name=\"confirmationRequest\">\r\n        </wsdl:part>\r\n    </wsdl:message>\r\n    <wsdl:message name=\"cancelRequest\">\r\n        <wsdl:part element=\"tns:cancelRequest\" name=\"cancelRequest\">\r\n        </wsdl:part>\r\n    </wsdl:message>\r\n    <wsdl:message name=\"confirmationResponse\">\r\n        <wsdl:part element=\"tns:confirmationResponse\" name=\"confirmationResponse\">\r\n        </wsdl:part>\r\n    </wsdl:message>\r\n    <wsdl:portType name=\"PostingServicePort\">\r\n        <wsdl:operation name=\"availability\">\r\n            <wsdl:input message=\"tns:availabilityRequest\" name=\"availabilityRequest\">\r\n            </wsdl:input>\r\n            <wsdl:output message=\"tns:availabilityResponse\" name=\"availabilityResponse\">\r\n            </wsdl:output>\r\n        </wsdl:operation>\r\n        <wsdl:operation name=\"confirmation\">\r\n            <wsdl:input message=\"tns:confirmationRequest\" name=\"confirmationRequest\">\r\n            </wsdl:input>\r\n            <wsdl:output message=\"tns:confirmationResponse\" name=\"confirmationResponse\">\r\n            </wsdl:output>\r\n        </wsdl:operation>\r\n        <wsdl:operation name=\"cancel\">\r\n            <wsdl:input message=\"tns:cancelRequest\" name=\"cancelRequest\">\r\n            </wsdl:input>\r\n        </wsdl:operation>\r\n    </wsdl:portType>\r\n    <wsdl:binding name=\"PostingServicePortSoap11\" type=\"tns:PostingServicePort\">\r\n        <soap:binding style=\"document\" transport=\"http://schemas.xmlsoap.org/soap/http\"/>\r\n        <wsdl:operation name=\"availability\">\r\n            <soap:operation soapAction=\"\"/>\r\n            <wsdl:input name=\"availabilityRequest\">\r\n                <soap:body use=\"literal\"/>\r\n            </wsdl:input>\r\n            <wsdl:output name=\"availabilityResponse\">\r\n                <soap:body use=\"literal\"/>\r\n            </wsdl:output>\r\n        </wsdl:operation>\r\n        <wsdl:operation name=\"confirmation\">\r\n            <soap:operation soapAction=\"\"/>\r\n            <wsdl:input name=\"confirmationRequest\">\r\n                <soap:body use=\"literal\"/>\r\n            </wsdl:input>\r\n            <wsdl:output name=\"confirmationResponse\">\r\n                <soap:body use=\"literal\"/>\r\n            </wsdl:output>\r\n        </wsdl:operation>\r\n        <wsdl:operation name=\"cancel\">\r\n            <soap:operation soapAction=\"\"/>\r\n            <wsdl:input name=\"cancelRequest\">\r\n                <soap:body use=\"literal\"/>\r\n            </wsdl:input>\r\n        </wsdl:operation>\r\n    </wsdl:binding>\r\n    <wsdl:service name=\"PostingServicePortService\">\r\n        <wsdl:port binding=\"tns:PostingServicePortSoap11\" name=\"PostingServicePortSoap11\">\r\n            <soap:address location=\"http://localhost:8888/postingservice\"/>\r\n        </wsdl:port>\r\n    </wsdl:service>\r\n</wsdl:definitions>",
+              "_postman_previewlanguage": "xml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decisions",
+      "item": [
+        {
+          "name": "confirm booking",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/decision",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "decision"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"\",\n  \"decision\": \"confirm\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "confirm response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/decision",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "decision"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"requestId\": \"lTzX9MeTxZ\",\n  \"decision\": \"confirm\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 02 Jun 2026 11:07:11 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"accountHolder\": \"RSSMRA90A01E897Z\",\n  \"invoiceNumber\": \"8879932064\",\n  \"amountDue\": 19.9\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "cancel booking",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "http://localhost:8080/api/decision",
+              "protocol": "http",
+              "host": [
+                "localhost:8080"
+              ],
+              "path": [
+                "api",
+                "decision"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"\",\n  \"decision\": \"cancel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "cancel response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/decision",
+                  "protocol": "http",
+                  "host": [
+                    "localhost:8080"
+                  ],
+                  "path": [
+                    "api",
+                    "decision"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"requestId\": \"cappmZPjo2\",\n  \"decision\": \"cancel\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json",
+                  "name": "content-type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked",
+                  "name": "transfer-encoding",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 02 Jun 2026 11:07:20 GMT",
+                  "name": "date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=60",
+                  "name": "keep-alive",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive",
+                  "name": "connection",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://disim.univaq.it/services/postingservice">
+    <wsdl:types>
+        <xs:schema elementFormDefault="qualified" targetNamespace="http://disim.univaq.it/services/postingservice">
+            <xs:element name="availabilityRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="applicant" type="tns:Applicant"/>
+                        <xs:element name="posting" type="tns:Posting"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="availabilityResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="requestId" type="xs:string"/>
+                        <xs:element name="available" type="xs:boolean"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="confirmationRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="requestId" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="confirmationResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="bill" type="tns:BillData"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="cancelRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="requestId" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:complexType name="Applicant">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string"/>
+                    <xs:element name="surname" type="xs:string"/>
+                    <xs:element name="taxCode" type="xs:string"/>
+                    <xs:element name="address" type="xs:string"/>
+                    <xs:element name="city" type="xs:string"/>
+                    <xs:element name="zip" type="xs:int"/>
+                    <xs:element name="email" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Posting">
+                <xs:sequence>
+                    <xs:element name="posterFormat" type="xs:string"/>
+                    <xs:element maxOccurs="unbounded" name="zone" type="tns:Zone"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Zone">
+                <xs:sequence>
+                    <xs:element name="id" type="xs:string"/>
+                    <xs:element name="city" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="BillData">
+                <xs:sequence>
+                    <xs:element name="accountHolder" type="xs:string"/>
+                    <xs:element name="invoiceNumber" type="xs:string"/>
+                    <xs:element name="amountDue" type="xs:float"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="availabilityRequest">
+        <wsdl:part element="tns:availabilityRequest" name="availabilityRequest"> </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="availabilityResponse">
+        <wsdl:part element="tns:availabilityResponse" name="availabilityResponse"> </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="confirmationRequest">
+        <wsdl:part element="tns:confirmationRequest" name="confirmationRequest"> </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="cancelRequest">
+        <wsdl:part element="tns:cancelRequest" name="cancelRequest"> </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="confirmationResponse">
+        <wsdl:part element="tns:confirmationResponse" name="confirmationResponse"> </wsdl:part>
+    </wsdl:message>
+    <wsdl:portType name="PostingServicePort">
+        <wsdl:operation name="availability">
+            <wsdl:input message="tns:availabilityRequest" name="availabilityRequest"> </wsdl:input>
+            <wsdl:output message="tns:availabilityResponse" name="availabilityResponse"> </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="confirmation">
+            <wsdl:input message="tns:confirmationRequest" name="confirmationRequest"> </wsdl:input>
+            <wsdl:output message="tns:confirmationResponse" name="confirmationResponse"> </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="cancel">
+            <wsdl:input message="tns:cancelRequest" name="cancelRequest"> </wsdl:input>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="PostingServicePortSoap11" type="tns:PostingServicePort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="availability">
+            <soap:operation soapAction=""/>
+            <wsdl:input name="availabilityRequest">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="availabilityResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="confirmation">
+            <soap:operation soapAction=""/>
+            <wsdl:input name="confirmationRequest">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="confirmationResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="cancel">
+            <soap:operation soapAction=""/>
+            <wsdl:input name="cancelRequest">
+                <soap:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="PostingServicePortService">
+        <wsdl:port binding="tns:PostingServicePortSoap11" name="PostingServicePortSoap11">
+            <soap:address location="http://localhost:8888/postingservice"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

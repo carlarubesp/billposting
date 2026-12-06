@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_150n30k" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.46.1" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="billposting-process" name="Billposting Process" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_RequestAvailability" name="Request Availability">
+      <bpmn:outgoing>Flow_1n3tg1f</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0scm88h" messageRef="Message_00d47ie" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_GetUserData" name="Get User Data">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">http://localhost:9080/user/${username}</camunda:inputParameter>
+            <camunda:inputParameter name="method">GET</camunda:inputParameter>
+            <camunda:outputParameter name="userResponse">
+              <camunda:script scriptFormat="javascript">response</camunda:script>
+            </camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1n3tg1f</bpmn:incoming>
+      <bpmn:outgoing>Flow_0s3pxm3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ParseUserData" name="Parse User Data" camunda:expression="${billpostingService.parseUser(userResponse)}" camunda:resultVariable="user">
+      <bpmn:incoming>Flow_0s3pxm3</bpmn:incoming>
+      <bpmn:outgoing>Flow_1g9jq9r</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1n3tg1f" sourceRef="StartEvent_RequestAvailability" targetRef="Task_GetUserData" />
+    <bpmn:sequenceFlow id="Flow_0s3pxm3" sourceRef="Task_GetUserData" targetRef="Task_ParseUserData" />
+    <bpmn:serviceTask id="Task_GetZoneList" name="Get Zone List">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">http://localhost:9090/zones/${posterFormat}</camunda:inputParameter>
+            <camunda:inputParameter name="method">GET</camunda:inputParameter>
+            <camunda:outputParameter name="allZonesResponse">
+              <camunda:script scriptFormat="javascript">response</camunda:script>
+            </camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1g9jq9r</bpmn:incoming>
+      <bpmn:outgoing>Flow_0roon23</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1g9jq9r" sourceRef="Task_ParseUserData" targetRef="Task_GetZoneList" />
+    <bpmn:serviceTask id="Task_SelectZones" name="Select Zones" camunda:class="it.univaq.disim.bpd.billposting.delegate.SelectZonesDelegate">
+      <bpmn:incoming>Flow_0roon23</bpmn:incoming>
+      <bpmn:outgoing>Flow_0hfovr1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0roon23" sourceRef="Task_GetZoneList" targetRef="Task_SelectZones" />
+    <bpmn:serviceTask id="Task_CheckAvailability" name="Check Availability">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">http://localhost:8888/postingservice/postingservice</camunda:inputParameter>
+            <camunda:inputParameter name="payload">
+              <camunda:script scriptFormat="freemarker" resource="templates/availability-envelope.ftl" />
+            </camunda:inputParameter>
+            <camunda:outputParameter name="availabilityResponse">
+              <camunda:script scriptFormat="javascript">response</camunda:script>
+            </camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>soap-http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0hfovr1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1t49atx</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0hfovr1" sourceRef="Task_SelectZones" targetRef="Task_CheckAvailability" />
+    <bpmn:serviceTask id="Task_ParseAvailability" name="Parse Availability Response" camunda:expression="${billpostingService.extractRequestId(availabilityResponse)}" camunda:resultVariable="requestId">
+      <bpmn:incoming>Flow_1t49atx</bpmn:incoming>
+      <bpmn:outgoing>Flow_00sih3r</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1t49atx" sourceRef="Task_CheckAvailability" targetRef="Task_ParseAvailability" />
+    <bpmn:intermediateCatchEvent id="CatchEvent_WaitForDecision" name="Wait for Decision">
+      <bpmn:incoming>Flow_00sih3r</bpmn:incoming>
+      <bpmn:outgoing>Flow_0xozmse</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1eb0avv" messageRef="Message_17ctofq" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_00sih3r" sourceRef="Task_ParseAvailability" targetRef="CatchEvent_WaitForDecision" />
+    <bpmn:exclusiveGateway id="Gateway_Decision" name="Confirm or Cancel?">
+      <bpmn:incoming>Flow_0xozmse</bpmn:incoming>
+      <bpmn:outgoing>Flow_Confirm</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Cancel</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0xozmse" sourceRef="CatchEvent_WaitForDecision" targetRef="Gateway_Decision" />
+    <bpmn:serviceTask id="Task_ConfirmRequest" name="Confirm Request">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">http://localhost:8888/postingservice</camunda:inputParameter>
+            <camunda:inputParameter name="payload">
+              <camunda:script scriptFormat="freemarker" resource="templates/confirm-envelope.ftl" />
+            </camunda:inputParameter>
+            <camunda:outputParameter name="confirmResponse">
+              <camunda:script scriptFormat="javascript">response</camunda:script>
+            </camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>soap-http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Confirm</bpmn:incoming>
+      <bpmn:outgoing>Flow_1rrkx3o</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_CancelRequest" name="Cancel Request">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">http://localhost:8888/postingservice</camunda:inputParameter>
+            <camunda:inputParameter name="payload">
+              <camunda:script scriptFormat="freemarker" resource="templates/cancel-envelope.ftl" />
+            </camunda:inputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>soap-http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Cancel</bpmn:incoming>
+      <bpmn:outgoing>Flow_1tb9t05</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_Confirm" name="Confirm" sourceRef="Gateway_Decision" targetRef="Task_ConfirmRequest">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${decision == 'confirm'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Cancel" name="Cancel" sourceRef="Gateway_Decision" targetRef="Task_CancelRequest">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${decision == 'cancel'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="Task_ParseBill" name="Parse Bill" camunda:expression="${billpostingService.parseBill(confirmResponse)}" camunda:resultVariable="bill">
+      <bpmn:incoming>Flow_1rrkx3o</bpmn:incoming>
+      <bpmn:outgoing>Flow_0uztp7e</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1rrkx3o" sourceRef="Task_ConfirmRequest" targetRef="Task_ParseBill" />
+    <bpmn:serviceTask id="Task_WriteOnFile" name="Write On File" camunda:class="it.univaq.disim.bpd.billposting.delegate.WriteOnFileDelegate">
+      <bpmn:incoming>Flow_0uztp7e</bpmn:incoming>
+      <bpmn:outgoing>Flow_0004yc6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0uztp7e" sourceRef="Task_ParseBill" targetRef="Task_WriteOnFile" />
+    <bpmn:endEvent id="EndEvent_Confirmed" name="Order Confirmed">
+      <bpmn:incoming>Flow_0004yc6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0004yc6" sourceRef="Task_WriteOnFile" targetRef="EndEvent_Confirmed" />
+    <bpmn:scriptTask id="Task_PrintCancellation" name="Print Cancellation" scriptFormat="javascript">
+      <bpmn:incoming>Flow_1tb9t05</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ykodv6</bpmn:outgoing>
+      <bpmn:script>var system = java.lang.System;
+system.out.println("ORDER CANCELLED - Request ID: " + requestId);
+system.out.println("Username: " + username);</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="EndEvent_Cancelled" name="Order Cancelled">
+      <bpmn:incoming>Flow_0ykodv6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0ykodv6" sourceRef="Task_PrintCancellation" targetRef="EndEvent_Cancelled" />
+    <bpmn:sequenceFlow id="Flow_1tb9t05" sourceRef="Task_CancelRequest" targetRef="Task_PrintCancellation" />
+  </bpmn:process>
+  <bpmn:message id="Message_00d47ie" name="RequestAvailabilityMessage" />
+  <bpmn:message id="Message_17ctofq" name="DecisionMessage" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="billposting-process">
+      <bpmndi:BPMNShape id="Event_1epcdoi_di" bpmnElement="StartEvent_RequestAvailability">
+        <dc:Bounds x="182" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="174" y="245" width="52" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ndnds3_di" bpmnElement="Task_GetUserData">
+        <dc:Bounds x="270" y="180" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0jcqfjv_di" bpmnElement="Task_ParseUserData">
+        <dc:Bounds x="420" y="180" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1gcqx3f_di" bpmnElement="Task_GetZoneList">
+        <dc:Bounds x="570" y="180" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1m4i3oy_di" bpmnElement="Task_SelectZones">
+        <dc:Bounds x="730" y="180" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0uej365_di" bpmnElement="Task_CheckAvailability">
+        <dc:Bounds x="890" y="180" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_06rfd47_di" bpmnElement="Task_ParseAvailability">
+        <dc:Bounds x="1050" y="180" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0041xoq_di" bpmnElement="CatchEvent_WaitForDecision">
+        <dc:Bounds x="1202" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1179" y="245" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_07k6x89_di" bpmnElement="Gateway_Decision" isMarkerVisible="true">
+        <dc:Bounds x="1295" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1354.5" y="206" width="53" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0nfyjpw_di" bpmnElement="Task_ConfirmRequest">
+        <dc:Bounds x="1410" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1qu4huf" bpmnElement="Task_CancelRequest">
+        <dc:Bounds x="1410" y="270" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0cj75vq_di" bpmnElement="Task_ParseBill">
+        <dc:Bounds x="1560" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_15wta8b_di" bpmnElement="Task_WriteOnFile">
+        <dc:Bounds x="1720" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_07n2il0_di" bpmnElement="EndEvent_Confirmed">
+        <dc:Bounds x="1882" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1859" y="145" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1eppwjj_di" bpmnElement="Task_PrintCancellation">
+        <dc:Bounds x="1560" y="270" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0eaqpyk_di" bpmnElement="EndEvent_Cancelled">
+        <dc:Bounds x="1752" y="292" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1730" y="335" width="81" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1n3tg1f_di" bpmnElement="Flow_1n3tg1f">
+        <di:waypoint x="218" y="220" />
+        <di:waypoint x="270" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0s3pxm3_di" bpmnElement="Flow_0s3pxm3">
+        <di:waypoint x="370" y="220" />
+        <di:waypoint x="420" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g9jq9r_di" bpmnElement="Flow_1g9jq9r">
+        <di:waypoint x="520" y="220" />
+        <di:waypoint x="570" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0roon23_di" bpmnElement="Flow_0roon23">
+        <di:waypoint x="670" y="220" />
+        <di:waypoint x="730" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0hfovr1_di" bpmnElement="Flow_0hfovr1">
+        <di:waypoint x="830" y="220" />
+        <di:waypoint x="890" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1t49atx_di" bpmnElement="Flow_1t49atx">
+        <di:waypoint x="990" y="220" />
+        <di:waypoint x="1050" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00sih3r_di" bpmnElement="Flow_00sih3r">
+        <di:waypoint x="1150" y="220" />
+        <di:waypoint x="1202" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xozmse_di" bpmnElement="Flow_0xozmse">
+        <di:waypoint x="1238" y="220" />
+        <di:waypoint x="1295" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1f6x19c_di" bpmnElement="Flow_Confirm">
+        <di:waypoint x="1320" y="195" />
+        <di:waypoint x="1320" y="120" />
+        <di:waypoint x="1410" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1300" y="103" width="39" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12vweae_di" bpmnElement="Flow_Cancel">
+        <di:waypoint x="1320" y="245" />
+        <di:waypoint x="1320" y="310" />
+        <di:waypoint x="1410" y="310" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1302" y="313" width="35" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1rrkx3o_di" bpmnElement="Flow_1rrkx3o">
+        <di:waypoint x="1510" y="120" />
+        <di:waypoint x="1560" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uztp7e_di" bpmnElement="Flow_0uztp7e">
+        <di:waypoint x="1660" y="120" />
+        <di:waypoint x="1720" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0004yc6_di" bpmnElement="Flow_0004yc6">
+        <di:waypoint x="1820" y="120" />
+        <di:waypoint x="1882" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ykodv6_di" bpmnElement="Flow_0ykodv6">
+        <di:waypoint x="1660" y="310" />
+        <di:waypoint x="1752" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1tb9t05_di" bpmnElement="Flow_1tb9t05">
+        <di:waypoint x="1510" y="310" />
+        <di:waypoint x="1560" y="310" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
