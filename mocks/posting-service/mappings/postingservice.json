@@ -1,0 +1,174 @@
+{
+  "mappings": [
+    {
+      "name": "WSDL",
+      "request": {
+        "method": "GET",
+        "urlPath": "/postingservice/postingservice.wsdl"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml"
+        },
+        "bodyFileName": "postingservice.wsdl"
+      }
+    },
+    {
+      "name": "Availability with an unknown zone, or a zone in another city",
+      "priority": 1,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/postingservice(/postingservice)?",
+        "bodyPatterns": [
+          {
+            "matchesXPath": "//*[local-name()='availabilityRequest']"
+          },
+          {
+            "matchesXPath": "//*[local-name()='zone'][not(contains(\"|1:L'Aquila|2:L'Aquila|3:L'Aquila|4:L'Aquila|5:Rome|6:L'Aquila|7:Rome|8:Rome|9:Rome|10:Rome|11:Milan|12:Milan|13:Milan|14:Milan|15:Milan|\", concat('|', *[local-name()='id'], ':', *[local-name()='city'], '|')))]"
+          }
+        ]
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8",
+          "SOAPAction": "\"\"",
+          "Accept": "text/xml, text/html, image/gif, image/jpeg, *; q=.2, */*; q=.2"
+        },
+        "body": "<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\"><SOAP-ENV:Header/><SOAP-ENV:Body><SOAP-ENV:Fault><faultcode>SOAP-ENV:Server</faultcode><faultstring xml:lang=\"en\">Invalid selected zones</faultstring></SOAP-ENV:Fault></SOAP-ENV:Body></SOAP-ENV:Envelope>"
+      }
+    },
+    {
+      "name": "Availability",
+      "priority": 5,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/postingservice(/postingservice)?",
+        "bodyPatterns": [
+          {
+            "matchesXPath": "//*[local-name()='availabilityRequest']"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8",
+          "SOAPAction": "\"\"",
+          "Accept": "text/xml, text/html, image/gif, image/jpeg, *; q=.2, */*; q=.2"
+        },
+        "transformers": [
+          "response-template"
+        ],
+        "body": "<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\"><SOAP-ENV:Header/><SOAP-ENV:Body><ns2:availabilityResponse xmlns:ns2=\"http://disim.univaq.it/services/postingservice\"><ns2:requestId>{{#each (range 1 10)}}{{pickRandom 'A' 'B' 'C' 'D' 'E' 'F' 'G' 'H' 'I' 'J' 'K' 'L' 'M' 'N' 'O' 'P' 'Q' 'R' 'S' 'T' 'U' 'V' 'W' 'X' 'Y' 'Z' 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'k' 'l' 'm' 'n' 'o' 'p' 'q' 'r' 's' 't' 'u' 'v' 'w' 'x' 'y' 'z' '0' '1' '2' '3' '4' '5' '6' '7' '8' '9'}}{{/each}}</ns2:requestId><ns2:available>true</ns2:available></ns2:availabilityResponse></SOAP-ENV:Body></SOAP-ENV:Envelope>"
+      },
+      "serveEventListeners": [
+        {
+          "name": "recordState",
+          "parameters": {
+            "context": "{{xPath response.body \"//*[local-name()='requestId']/text()\"}}",
+            "state": {
+              "accountHolder": "{{xPath request.body \"//*[local-name()='applicant']/*[local-name()='taxCode']/text()\"}}",
+              "amountDue": "{{numberFormat (math (math (xPath request.body \"count(//*[local-name()='id'][.='1'])*12.0 + count(//*[local-name()='id'][.='2'])*9.2 + count(//*[local-name()='id'][.='3'])*10.4 + count(//*[local-name()='id'][.='4'])*9.9 + count(//*[local-name()='id'][.='6'])*19.9\") '+' (xPath request.body \"count(//*[local-name()='id'][.='5'])*89.9 + count(//*[local-name()='id'][.='7'])*38.0 + count(//*[local-name()='id'][.='8'])*18.5 + count(//*[local-name()='id'][.='9'])*29.9 + count(//*[local-name()='id'][.='10'])*16.0\")) '+' (xPath request.body \"count(//*[local-name()='id'][.='11'])*119.9 + count(//*[local-name()='id'][.='12'])*75.0 + count(//*[local-name()='id'][.='13'])*59.9 + count(//*[local-name()='id'][.='14'])*30.0 + count(//*[local-name()='id'][.='15'])*54.0\")) '0.0#####'}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirmation of a pending request",
+      "priority": 5,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/postingservice(/postingservice)?",
+        "bodyPatterns": [
+          {
+            "matchesXPath": "//*[local-name()='confirmationRequest']"
+          }
+        ],
+        "customMatcher": {
+          "name": "state-matcher",
+          "parameters": {
+            "hasContext": "{{xPath request.body \"//*[local-name()='requestId']/text()\"}}"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8",
+          "SOAPAction": "\"\"",
+          "Accept": "text/xml, text/html, image/gif, image/jpeg, *; q=.2, */*; q=.2"
+        },
+        "transformers": [
+          "response-template"
+        ],
+        "body": "<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\"><SOAP-ENV:Header/><SOAP-ENV:Body><ns2:confirmationResponse xmlns:ns2=\"http://disim.univaq.it/services/postingservice\"><ns2:bill><ns2:accountHolder>{{state context=(xPath request.body \"//*[local-name()='requestId']/text()\") property='accountHolder'}}</ns2:accountHolder><ns2:invoiceNumber>{{randomValue length=10 type='NUMERIC'}}</ns2:invoiceNumber><ns2:amountDue>{{state context=(xPath request.body \"//*[local-name()='requestId']/text()\") property='amountDue'}}</ns2:amountDue></ns2:bill></ns2:confirmationResponse></SOAP-ENV:Body></SOAP-ENV:Envelope>"
+      },
+      "serveEventListeners": [
+        {
+          "name": "deleteState",
+          "parameters": {
+            "context": "{{xPath request.body \"//*[local-name()='requestId']/text()\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cancellation of a pending request",
+      "priority": 5,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/postingservice(/postingservice)?",
+        "bodyPatterns": [
+          {
+            "matchesXPath": "//*[local-name()='cancelRequest']"
+          }
+        ],
+        "customMatcher": {
+          "name": "state-matcher",
+          "parameters": {
+            "hasContext": "{{xPath request.body \"//*[local-name()='requestId']/text()\"}}"
+          }
+        }
+      },
+      "response": {
+        "status": 202
+      },
+      "serveEventListeners": [
+        {
+          "name": "deleteState",
+          "parameters": {
+            "context": "{{xPath request.body \"//*[local-name()='requestId']/text()\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirmation or cancellation of an unknown request",
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/postingservice(/postingservice)?",
+        "bodyPatterns": [
+          {
+            "matchesXPath": "//*[local-name()='confirmationRequest'] | //*[local-name()='cancelRequest']"
+          }
+        ]
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8",
+          "SOAPAction": "\"\"",
+          "Accept": "text/xml, text/html, image/gif, image/jpeg, *; q=.2, */*; q=.2"
+        },
+        "transformers": [
+          "response-template"
+        ],
+        "body": "<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\"><SOAP-ENV:Header/><SOAP-ENV:Body><SOAP-ENV:Fault><faultcode>SOAP-ENV:Server</faultcode><faultstring xml:lang=\"en\">Request ID {{xPath request.body \"//*[local-name()='requestId']/text()\"}} does not exist</faultstring></SOAP-ENV:Fault></SOAP-ENV:Body></SOAP-ENV:Envelope>"
+      }
+    }
+  ]
+}

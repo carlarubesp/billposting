@@ -15,6 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ADRs and versioning.
 - Pull request and issue templates (task and bug report).
 - This changelog.
+- WireMock mocks of user-service, zones-service and the SOAP posting-service
+  (`mocks/`), started with `docker compose up` on the original ports. The
+  posting-service mock keeps each booking with the WireMock state extension,
+  so confirmations bill the reserved zones and unknown requests fail as in
+  the original.
+
+### Changed
+
+- The external services no longer need the course jars or Java 8: the README
+  starts them with Docker Compose.
 
 ## [0.1.0] - 2026-12-06
 

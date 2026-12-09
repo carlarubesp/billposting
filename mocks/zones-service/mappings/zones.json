@@ -1,0 +1,18 @@
+{
+  "mappings": [
+    {
+      "name": "Zones for any poster format",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/zones/[^/]+"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "zones.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "mappings": [
+    {
+      "name": "User mariorossi",
+      "request": {
+        "method": "GET",
+        "urlPath": "/user/mariorossi"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "mariorossi.json"
+      }
+    },
+    {
+      "name": "User sarabianchi",
+      "request": {
+        "method": "GET",
+        "urlPath": "/user/sarabianchi"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "sarabianchi.json"
+      }
+    },
+    {
+      "name": "User johndoe",
+      "request": {
+        "method": "GET",
+        "urlPath": "/user/johndoe"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "johndoe.json"
+      }
+    },
+    {
+      "name": "Unknown user",
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/user/[^/]+"
+      },
+      "response": {
+        "status": 404
+      }
+    }
+  ]
+}
