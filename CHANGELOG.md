@@ -20,11 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   posting-service mock keeps each booking with the WireMock state extension,
   so confirmations bill the reserved zones and unknown requests fail as in
   the original.
+- Maven Wrapper (`mvnw`, `mvnw.cmd`) pinned to Maven 3.9.16, with the
+  checksums of the Maven distribution and of the wrapper jar.
 
 ### Changed
 
 - The external services no longer need the course jars or Java 8: the README
   starts them with Docker Compose.
+- The build no longer needs a local Maven installation: README and
+  CONTRIBUTING use `./mvnw`.
 
 ## [0.1.0] - 2026-12-06
 
