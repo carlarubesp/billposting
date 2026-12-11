@@ -10,10 +10,12 @@ multiple cities.
 |      Tool       | Version |            Purpose             |
 |:---------------:|:-------:|:------------------------------:|
 |      Java       |    8    |      Run this application      |
-|      Maven      |  3.8+   |           Build tool           |
 | Docker Compose  |   v2    | Run the external mock services |
 | Camunda Modeler | Latest  |   View/edit the BPMN diagram   |
 |      Bruno      | Latest  |   Test the application APIs    |
+
+Maven is not needed: the Maven Wrapper (`./mvnw`) downloads the pinned
+version on first use.
 
 The three external services (user-service, zones-service and the SOAP
 posting-service) run as [WireMock](https://wiremock.org/) mocks defined in
@@ -33,8 +35,8 @@ for what each mock answers and how it differs from the course services.
 
 ### 2. Build and run the application
 ```bash
-mvn clean install
-mvn spring-boot:run             # starts on port 8080
+./mvnw clean install
+./mvnw spring-boot:run          # starts on port 8080
 ```
 
 ### 3. Access the Camunda Cockpit

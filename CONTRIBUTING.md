@@ -78,22 +78,33 @@ Every release updates [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Development setup
 
-The project needs Java 8, Maven 3.8 or later and Docker Compose. Start the
-mocks of the three external services, then the application:
+The project needs Java 8 and Docker Compose. Maven is not needed: the Maven
+Wrapper (`./mvnw`, or `mvnw.cmd` on Windows) downloads the pinned version
+(3.9.16) on first use and checks its SHA-256. Start the mocks of the three
+external services, then the application:
 
 ```bash
 docker compose up -d --wait
-mvn clean install
-mvn spring-boot:run
+./mvnw clean install
+./mvnw spring-boot:run
 ```
 
 The mocks replace the course services; see [`mocks/README.md`](mocks/README.md)
 for what they answer and how they differ from the originals.
 
+Without Java 8 on the machine, build and run inside a Java 8 container
+(host networking, so the application reaches the mocks at `localhost`):
+
+```bash
+docker run --rm -it --network host -v "$PWD":/work -w /work \
+  eclipse-temurin:8-jdk ./mvnw spring-boot:run
+```
+
+The code compiles on newer JDKs, but the JavaScript tasks of the process need
+the Nashorn engine, which was removed in Java 15 (see ADR-0002).
+
 Coming in phase 0:
 
-- **(coming soon)** Maven Wrapper (`./mvnw`), so the build does not depend on
-  a locally installed Maven.
 - **(coming soon)** Formatting and lint checks, the same locally and in CI.
 
 ## Continuous integration
