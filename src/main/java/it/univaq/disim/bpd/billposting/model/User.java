@@ -3,41 +3,38 @@ package it.univaq.disim.bpd.billposting.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-
 import java.io.Serializable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "username",
-        "name",
-        "surname",
-        "taxCode",
-        "address",
-        "city",
-        "zipCode",
-        "phone",
-        "email"
-})
+@JsonPropertyOrder({"username", "name", "surname", "taxCode", "address", "city", "zipCode", "phone", "email"})
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     @JsonProperty("username")
     private String username;
+
     @JsonProperty("name")
     private String name;
+
     @JsonProperty("surname")
     private String surname;
+
     @JsonProperty("taxCode")
     private String taxCode;
+
     @JsonProperty("address")
     private String address;
+
     @JsonProperty("city")
     private String city;
+
     @JsonProperty("zipCode")
     private Integer zipCode;
+
     @JsonProperty("phone")
     private String phone;
+
     @JsonProperty("email")
     private String email;
 
@@ -130,5 +127,4 @@ public class User implements Serializable {
     public void setEmail(String email) {
         this.email = email;
     }
-
 }

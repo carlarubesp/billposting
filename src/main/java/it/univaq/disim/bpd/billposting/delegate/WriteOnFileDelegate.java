@@ -2,16 +2,15 @@ package it.univaq.disim.bpd.billposting.delegate;
 
 import it.univaq.disim.bpd.billposting.model.Bill;
 import it.univaq.disim.bpd.billposting.model.User;
-import org.camunda.bpm.engine.delegate.DelegateExecution;
-import org.camunda.bpm.engine.delegate.JavaDelegate;
-import org.springframework.stereotype.Component;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import org.camunda.bpm.engine.delegate.DelegateExecution;
+import org.camunda.bpm.engine.delegate.JavaDelegate;
+import org.springframework.stereotype.Component;
 
 @Component("writeOnFileDelegate")
 public class WriteOnFileDelegate implements JavaDelegate {
@@ -44,13 +43,21 @@ public class WriteOnFileDelegate implements JavaDelegate {
         content.append("REQUEST INFO\n");
         content.append("- Request ID: ").append(requestId).append("\n");
         content.append("- Poster Format: ").append(posterFormat).append("\n");
-        content.append("- Strategy Used: ").append(strategy != null ? strategy : "expensive").append("\n");
-        content.append("- Date: ").append(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))).append("\n\n");
+        content.append("- Strategy Used: ")
+                .append(strategy != null ? strategy : "expensive")
+                .append("\n");
+        content.append("- Date: ")
+                .append(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
+                .append("\n\n");
 
         if (user != null) {
             content.append("USER INFO\n");
             content.append("- Username: ").append(user.getUsername()).append("\n");
-            content.append("- Name: ").append(user.getName()).append(" ").append(user.getSurname()).append("\n");
+            content.append("- Name: ")
+                    .append(user.getName())
+                    .append(" ")
+                    .append(user.getSurname())
+                    .append("\n");
             content.append("- Email: ").append(user.getEmail()).append("\n");
             content.append("- Tax Code: ").append(user.getTaxCode()).append("\n\n");
         }
@@ -70,7 +77,6 @@ public class WriteOnFileDelegate implements JavaDelegate {
                 filePath,
                 content.toString().getBytes(),
                 StandardOpenOption.CREATE,
-                StandardOpenOption.TRUNCATE_EXISTING
-        );
+                StandardOpenOption.TRUNCATE_EXISTING);
     }
 }

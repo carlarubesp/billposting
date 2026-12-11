@@ -3,23 +3,20 @@ package it.univaq.disim.bpd.billposting.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-
 import java.io.Serializable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "accountHolder",
-        "invoiceNumber",
-        "amountDue"
-})
+@JsonPropertyOrder({"accountHolder", "invoiceNumber", "amountDue"})
 public class Bill implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     @JsonProperty("accountHolder")
     private String accountHolder;
+
     @JsonProperty("invoiceNumber")
     private String invoiceNumber;
+
     @JsonProperty("amountDue")
     private Double amountDue;
 

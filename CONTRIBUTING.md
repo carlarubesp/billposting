@@ -103,9 +103,22 @@ docker run --rm -it --network host -v "$PWD":/work -w /work \
 The code compiles on newer JDKs, but the JavaScript tasks of the process need
 the Nashorn engine, which was removed in Java 15 (see ADR-0002).
 
-Coming in phase 0:
+### Formatting and lint
 
-- **(coming soon)** Formatting and lint checks, the same locally and in CI.
+The code is formatted with [Palantir Java Format](https://github.com/palantir/palantir-java-format)
+through Spotless, and linted with Checkstyle
+([`config/checkstyle/checkstyle.xml`](config/checkstyle/checkstyle.xml)); see
+[ADR-0009](docs/adr/0009-code-style-palantir-and-checkstyle.md). Both run when
+Maven runs on **JDK 21 or later** (the `code-quality` profile); the Java 8
+build skips them.
+
+| Task | Command (JDK 21) |
+|---|---|
+| Format the code | `./mvnw spotless:apply` |
+| Check formatting and lint | `./mvnw verify` |
+
+`verify` fails if a file is not formatted. Checkstyle only reports warnings
+for now; fix the ones in the files you touch.
 
 ## Continuous integration
 
