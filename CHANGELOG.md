@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   checksums of the Maven distribution and of the wrapper jar.
 - Formatting with Palantir Java Format (Spotless) and linting with
   Checkstyle in warning mode, run by `./mvnw verify` on JDK 21 or later.
+- `.git-blame-ignore-revs`, so `git blame` skips the reformatting commit.
 
 ### Changed
 
