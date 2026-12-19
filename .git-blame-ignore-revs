@@ -1,0 +1,6 @@
+# Commits that git blame skips: they only change formatting.
+# Enable locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+# GitHub's blame view uses this file automatically.
+
+# chore: add code formatting and linting (#8)
+e385d7ea56f894d8258cdce26ced455ffc08578b

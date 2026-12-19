@@ -120,6 +120,14 @@ build skips them.
 `verify` fails if a file is not formatted. Checkstyle only reports warnings
 for now; fix the ones in the files you touch.
 
+Commits that only reformat code are listed in
+[`.git-blame-ignore-revs`](.git-blame-ignore-revs). GitHub skips them in its
+blame view; to skip them locally too, run this once in your clone:
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
 ## Continuous integration
 
 **(coming soon)** A GitHub Actions workflow will build the project and run the
