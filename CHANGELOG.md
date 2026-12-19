@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the original.
 - Maven Wrapper (`mvnw`, `mvnw.cmd`) pinned to Maven 3.9.16, with the
   checksums of the Maven distribution and of the wrapper jar.
+- Formatting with Palantir Java Format (Spotless) and linting with
+  Checkstyle in warning mode, run by `./mvnw verify` on JDK 21 or later.
 
 ### Changed
 
@@ -29,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   starts them with Docker Compose.
 - The build no longer needs a local Maven installation: README and
   CONTRIBUTING use `./mvnw`.
+- All Java sources reformatted with Palantir Java Format (no behaviour change).
 
 ## [0.1.0] - 2026-12-06
 

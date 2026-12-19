@@ -31,3 +31,4 @@ the costs visible in the code at that point.
 | [0006](0006-zone-selection-service.md) | Zone selection as a strategy in a dedicated service | Accepted |
 | [0007](0007-generated-domain-pojos.md) | Domain POJOs generated with jsonschema2pojo | Accepted |
 | [0008](0008-wiremock-mocks-for-external-services.md) | WireMock mocks for the external services | Accepted |
+| [0009](0009-code-style-palantir-and-checkstyle.md) | Code style: Palantir Java Format and Checkstyle in warning mode | Accepted |

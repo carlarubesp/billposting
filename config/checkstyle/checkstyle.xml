@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+    Lint rules for billposting. Formatting is left to Palantir Java Format
+    (Spotless), so there are no layout rules here. Every rule reports a
+    warning; the build does not fail on them yet (see ADR-0009).
+-->
+<module name="Checker">
+    <property name="severity" value="warning"/>
+    <property name="charset" value="UTF-8"/>
+
+    <module name="TreeWalker">
+        <!-- Imports -->
+        <module name="AvoidStarImport"/>
+        <module name="RedundantImport"/>
+        <module name="UnusedImports"/>
+
+        <!-- Blocks and expressions -->
+        <module name="EmptyBlock">
+            <property name="option" value="text"/>
+        </module>
+        <module name="EmptyCatchBlock"/>
+        <module name="MissingSwitchDefault"/>
+        <module name="SimplifyBooleanExpression"/>
+        <module name="SimplifyBooleanReturn"/>
+
+        <!-- Class design -->
+        <module name="EqualsHashCode"/>
+        <module name="FinalClass"/>
+        <module name="HideUtilityClassConstructor">
+            <!-- The Spring Boot entry point is instantiated by Spring. -->
+            <property name="ignoreAnnotatedBy" value="SpringBootApplication"/>
+        </module>
+
+        <!-- Prefer constructor injection over field injection -->
+        <module name="MatchXpath">
+            <property name="query"
+                      value="//VARIABLE_DEF[./MODIFIERS/ANNOTATION/IDENT[@text='Autowired']]"/>
+            <message key="matchxpath.match"
+                     value="Field injection with @Autowired: prefer constructor injection."/>
+        </module>
+    </module>
+</module>

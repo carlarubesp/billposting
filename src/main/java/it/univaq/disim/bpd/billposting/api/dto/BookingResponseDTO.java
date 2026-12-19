@@ -1,7 +1,6 @@
 package it.univaq.disim.bpd.billposting.api.dto;
 
 import it.univaq.disim.bpd.billposting.model.Zone;
-
 import java.util.List;
 import java.util.Map;
 

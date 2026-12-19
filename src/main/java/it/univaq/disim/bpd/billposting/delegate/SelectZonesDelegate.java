@@ -1,20 +1,19 @@
 package it.univaq.disim.bpd.billposting.delegate;
 
+import static org.camunda.spin.Spin.JSON;
+
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.univaq.disim.bpd.billposting.model.Zone;
 import it.univaq.disim.bpd.billposting.service.ZoneSelectionService;
-import com.fasterxml.jackson.core.type.TypeReference;
-import org.camunda.bpm.engine.delegate.DelegateExecution;
-import org.camunda.bpm.engine.delegate.JavaDelegate;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import static org.camunda.spin.Spin.JSON;
+import org.camunda.bpm.engine.delegate.DelegateExecution;
+import org.camunda.bpm.engine.delegate.JavaDelegate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 @Component("selectZonesDelegate")
 public class SelectZonesDelegate implements JavaDelegate {
@@ -34,10 +33,7 @@ public class SelectZonesDelegate implements JavaDelegate {
         String strategy = (String) execution.getVariable("strategy");
         if (strategy == null) strategy = "expensive";
 
-        List<Zone> allZones = objectMapper.readValue(
-                allZonesResponse,
-                new TypeReference<List<Zone>>() {}
-        );
+        List<Zone> allZones = objectMapper.readValue(allZonesResponse, new TypeReference<List<Zone>>() {});
 
         Map<String, List<Zone>> selectedZonesMap =
                 zoneSelectionService.selectZones(allZones, cities, maxPrices, strategy);
@@ -56,8 +52,7 @@ public class SelectZonesDelegate implements JavaDelegate {
 
         String flatJson = objectMapper.writeValueAsString(flatList);
         execution.setVariable("selectedZonesList", JSON(flatJson));
-        execution.setVariable("selectedZonesResponse",
-                objectMapper.writeValueAsString(selectedZonesMap));
+        execution.setVariable("selectedZonesResponse", objectMapper.writeValueAsString(selectedZonesMap));
         execution.setVariable("totalPrice", totalPrice);
     }
 }

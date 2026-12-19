@@ -1,9 +1,9 @@
 package it.univaq.disim.bpd.billposting.api.dto;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotEmpty;
 import java.util.List;
 import java.util.Map;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
 
 public class BookingRequestDTO {
 

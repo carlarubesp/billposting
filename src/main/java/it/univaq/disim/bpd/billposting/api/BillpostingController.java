@@ -1,20 +1,20 @@
 package it.univaq.disim.bpd.billposting.api;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import it.univaq.disim.bpd.billposting.api.dto.BookingRequestDTO;
 import it.univaq.disim.bpd.billposting.api.dto.BookingResponseDTO;
 import it.univaq.disim.bpd.billposting.exception.BusinessProcessException;
 import it.univaq.disim.bpd.billposting.model.Zone;
+import java.util.*;
+import javax.validation.Valid;
 import org.camunda.bpm.engine.ProcessEngineException;
 import org.camunda.bpm.engine.RuntimeService;
 import org.camunda.bpm.engine.runtime.ProcessInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import javax.validation.Valid;
-import java.util.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 @RestController
 @RequestMapping("/api")
@@ -32,16 +32,14 @@ public class BillpostingController {
 
         try {
             Map<String, Object> variables = new HashMap<>();
-            variables.put("username",     dto.getUsername());
+            variables.put("username", dto.getUsername());
             variables.put("posterFormat", dto.getPosterFormat());
-            variables.put("cities",       new ArrayList<>(dto.getCities()));
-            variables.put("maxPrices",    new HashMap<>(dto.getMaxPrices()));
-            variables.put("strategy",     dto.getStrategy());
+            variables.put("cities", new ArrayList<>(dto.getCities()));
+            variables.put("maxPrices", new HashMap<>(dto.getMaxPrices()));
+            variables.put("strategy", dto.getStrategy());
 
-            ProcessInstance instance = runtimeService.startProcessInstanceByMessage(
-                    "RequestAvailabilityMessage",
-                    variables
-            );
+            ProcessInstance instance =
+                    runtimeService.startProcessInstanceByMessage("RequestAvailabilityMessage", variables);
 
             String requestId = (String) runtimeService.getVariable(instance.getId(), "requestId");
             String selectedZonesJson = (String) runtimeService.getVariable(instance.getId(), "selectedZonesResponse");
@@ -51,10 +49,8 @@ public class BillpostingController {
                 throw new BusinessProcessException("Incomplete data returned from the business process.");
             }
 
-            Map<String, List<Zone>> selectedZones = objectMapper.readValue(
-                    selectedZonesJson,
-                    new TypeReference<Map<String, List<Zone>>>() {}
-            );
+            Map<String, List<Zone>> selectedZones =
+                    objectMapper.readValue(selectedZonesJson, new TypeReference<Map<String, List<Zone>>>() {});
 
             BookingResponseDTO response = new BookingResponseDTO();
             response.setRequestId(requestId);

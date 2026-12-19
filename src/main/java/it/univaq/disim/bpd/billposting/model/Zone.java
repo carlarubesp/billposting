@@ -3,26 +3,23 @@ package it.univaq.disim.bpd.billposting.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-
 import java.io.Serializable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "id",
-        "name",
-        "city",
-        "price"
-})
+@JsonPropertyOrder({"id", "name", "city", "price"})
 public class Zone implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     @JsonProperty("id")
     private Integer id;
+
     @JsonProperty("name")
     private String name;
+
     @JsonProperty("city")
     private String city;
+
     @JsonProperty("price")
     private Double price;
 
@@ -65,5 +62,4 @@ public class Zone implements Serializable {
     public void setPrice(Double price) {
         this.price = price;
     }
-
 }

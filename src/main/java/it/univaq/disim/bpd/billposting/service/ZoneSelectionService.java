@@ -1,28 +1,23 @@
 package it.univaq.disim.bpd.billposting.service;
 
 import it.univaq.disim.bpd.billposting.model.Zone;
-import org.springframework.stereotype.Service;
-
 import java.util.*;
 import java.util.stream.Collectors;
+import org.springframework.stereotype.Service;
 
 @Service
 public class ZoneSelectionService {
 
     public Map<String, List<Zone>> selectZones(
-            List<Zone> allZones,
-            List<String> cities,
-            Map<String, Double> maxPrices,
-            String strategy) {
+            List<Zone> allZones, List<String> cities, Map<String, Double> maxPrices, String strategy) {
 
         Map<String, List<Zone>> result = new LinkedHashMap<>();
 
         for (String city : cities) {
             double maxPrice = maxPrices.getOrDefault(city, 0.0);
 
-            List<Zone> cityZones = allZones.stream()
-                    .filter(z -> z.getCity().equals(city))
-                    .collect(Collectors.toList());
+            List<Zone> cityZones =
+                    allZones.stream().filter(z -> z.getCity().equals(city)).collect(Collectors.toList());
 
             if ("cheap".equalsIgnoreCase(strategy)) {
                 cityZones.sort(Comparator.comparingDouble(Zone::getPrice));
